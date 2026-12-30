@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Теке Мың Маркет</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fb;--ink:#161532;--mute:#6b6a85;--main:#3d2fe0;--sun:#ffd23f;--line:#e6e6f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;padding-bottom:96px}
+header{position:sticky;top:0;z-index:2;background:var(--main);color:#fff;padding:14px max(14px,calc(50% - 536px));border-radius:0 0 24px 24px}
+header h1{margin:0 0 12px;font:700 21px Unbounded,system-ui,sans-serif}
+header h1::before{content:"1000";display:inline-block;background:var(--sun);color:var(--ink);font-size:13px;padding:6px 8px;border-radius:10px;margin-right:10px;transform:rotate(-6deg);vertical-align:2px}
+h2{font:700 18px Unbounded,system-ui,sans-serif}
+input,textarea{width:100%;font:inherit;padding:13px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff;color:var(--ink)}
+header input{margin:0;border:0}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:11px 16px;background:var(--main);color:#fff;cursor:pointer}
+button.alt{background:var(--line);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main,#admin{max-width:1100px;margin:auto;padding:14px}
+#cats{display:flex;gap:8px;overflow-x:auto;padding:3px;margin-bottom:12px}
+#cats button{white-space:nowrap;border-radius:99px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+.p{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;padding-bottom:10px}
+.p img,.ph{width:100%;aspect-ratio:1;object-fit:cover;background:var(--line)}
+.ph{display:grid;place-items:center;font-size:64px}
+.p>*:not(img):not(.ph){margin:8px 10px 0}
+.price{font-size:20px;font-weight:800;color:var(--main)}
+.p small{color:var(--mute)}
+.p button{margin-top:auto}
+.p small+button{margin-top:auto}
+#bar{position:fixed;left:14px;right:14px;bottom:14px;max-width:560px;margin:auto;padding:16px;background:var(--sun);color:var(--ink);border-radius:18px;box-shadow:0 10px 30px #16153240}
+dialog{border:0;border-radius:24px;width:min(440px,94vw);padding:20px}
+dialog::backdrop{background:#16153299}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.row span{flex:1}
+#send{background:#128c4a}
+header{background:linear-gradient(120deg,#24167a,#3d2fe0 55%,#8b3dff)}
+header h1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:25px}
+header h1::before{margin:0;font-size:14px;padding:11px 9px;border-radius:14px;box-shadow:0 6px 18px #0004}
+h1 span{background:linear-gradient(90deg,#fff 30%,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 small{font:800 14px Manrope,sans-serif;border:2px solid #ffd23f;color:#ffd23f;border-radius:99px;padding:2px 12px}
+h1 span{font:italic 900 30px/1.1 Montserrat,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.5px;background:none;color:#fff;text-shadow:3px 3px 0 #ff4d8d}
+h1 small{font:italic 900 15px Montserrat,system-ui,sans-serif;text-transform:uppercase;letter-spacing:3px;border:0;border-radius:6px;background:#ffd23f;color:#161532;padding:3px 10px;transform:skewX(-8deg)}
+header h1::before{font:italic 900 19px/1 Montserrat,system-ui,sans-serif;background:#ffd23f;color:#161532;padding:13px 10px;border-radius:12px;box-shadow:4px 4px 0 #ff4d8d;transform:skewX(-8deg)}
+[hidden]{display:none!important}
+body,input,select,textarea,button{font-family:Montserrat,system-ui,sans-serif}
+h2,header h1,header h1::before,h1 span,h1 small{font-family:Montserrat,system-ui,sans-serif;font-style:normal;font-weight:900}
+h1 small,header h1::before{transform:none}
+#demo p{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><h1 id="shop"></h1><input id="q" placeholder="Тауар іздеу" aria-label="Тауар іздеу"></header>
+
+<section id="admin" hidden>
+  <div id="login">
+    <h2>Иесінің кіруі</h2>
+    <input id="em" type="email" placeholder="Email">
+    <input id="pw" type="password" placeholder="Құпиясөз">
+    <button id="in">Кіру</button>
+  </div>
+  <div id="editor" hidden>
+    <h2 id="formTitle">Жаңа тауар</h2>
+    <input id="name" placeholder="Атауы">
+    <input id="price" type="number" placeholder="Бағасы, ₸">
+    <select id="cat" aria-label="Санаты" style="width:100%;font:inherit;padding:13px;border-radius:14px;margin-bottom:10px"><option value="">Санатсыз</option><option>Құрылыс заттары</option><option>Аренда инструменттер</option></select>
+    <textarea id="desc" placeholder="Сипаттамасы"></textarea>
+    <input id="photo" type="file" accept="image/*" aria-label="Фото">
+    <button id="save">Сақтау</button> <button id="cancel" class="alt">Тазалау</button> <button id="out" class="alt">Шығу</button>
+  </div>
+</section>
+
+<main><div id="cats"></div><div id="list">Жүктелуде…</div></main>
+<button id="bar" hidden></button>
+
+<dialog id="demo">
+  <h2>Үлгі тапсырыс</h2><p>WhatsApp-қа осы хабарлама барады:</p><p id="demoText"></p>
+  <button onclick="this.closest('dialog').close()">Жабу</button>
+</dialog>
+
+<dialog id="cart">
+  <h2>Тапсырыс</h2><div id="items"></div>
+  <input id="cn" placeholder="Атыңыз">
+  <input id="ca" placeholder="Мекенжайыңыз">
+  <p id="msg" role="alert" style="color:#d4351c"></p>
+  <button id="send">WhatsApp арқылы тапсырыс беру</button>
+  <button id="close" class="alt">Жабу</button>
+</dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ===== ОСЫ ЖЕРДІ ӨЗГЕРТІҢІЗ =====
+const SHOP = "Теке Мың Маркет";
+const WHATSAPP = "77001234567"; // сіздің нөміріңіз, + белгісінсіз
+const firebaseConfig = {
+  apiKey: "ОСЫНДА",
+  authDomain: "ОСЫНДА",
+  projectId: "ОСЫНДА",
+  appId: "ОСЫНДА"
+};
+// =================================
+const RENT = "Аренда инструменттер";
+const CATS = ["Құрылыс заттары", RENT];
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const money = n => Number(n).toLocaleString("ru-RU") + " ₸";
+let products = [], cart = {}, category = "", editId = null;
+document.title = SHOP;
+const words = SHOP.split(" "), last = words.pop();
+$("shop").replaceChildren(el("span", words.join(" ")), el("small", last));
+
+const DEMO = firebaseConfig.apiKey === "ОСЫНДА"; // база қосылмаған кезде үлгі режимі
+if (!DEMO) firebase.initializeApp(firebaseConfig);
+const db = DEMO ? null : firebase.firestore();
+const auth = DEMO ? { currentUser: null, onAuthStateChanged() {}, signInWithEmailAndPassword: () => Promise.reject(), signOut() {} } : firebase.auth();
+
+if (!DEMO) db.collection("products").orderBy("created", "desc").onSnapshot(s => {
+  products = s.docs.map(d => ({ id: d.id, ...d.data() }));
+  render(); updateBar();
+}, () => $("list").textContent = "Тауарлар жүктелмеді. Интернетті тексеріп, бетті жаңартыңыз.");
+
+function render() {
+  const cats = [...new Set([...CATS, ...products.map(p => p.cat).filter(Boolean)])];
+  $("cats").replaceChildren(...["", ...cats].map(c => {
+    const b = el("button", c || "Барлығы", c === category ? "" : "alt");
+    b.onclick = () => { category = c; render(); };
+    return b;
+  }));
+  const q = $("q").value.toLowerCase();
+  const shown = products.filter(p => (!category || p.cat === category) && p.name.toLowerCase().includes(q));
+  $("list").replaceChildren(...shown.map(p => {
+    const card = el("div", "", "p");
+    if (!p.img) card.append(el("div", p.icon || "🛍️", "ph"));
+    if (p.img) { const i = el("img"); i.src = p.img; i.alt = p.name; card.append(i); }
+    card.append(el("div", money(p.price) + (p.cat === RENT ? " / тәулік" : ""), "price"), el("div", p.name), el("small", p.desc));
+    const add = el("button", "Тапсырыс беру");
+    add.onclick = () => { cart = { [p.id]: 1 }; $("msg").textContent = ""; updateBar(); $("cart").showModal(); };
+    card.append(add);
+    if (auth.currentUser && location.hash === "#admin") {
+      const ed = el("button", "Өзгерту", "alt"), del = el("button", "Өшіру", "alt");
+      ed.onclick = () => {
+        editId = p.id;
+        ["name", "price", "cat", "desc"].forEach(k => $(k).value = p[k] || "");
+        $("formTitle").textContent = "Тауарды өзгерту"; scrollTo(0, 0);
+      };
+      del.onclick = () => { if (confirm("Өшірілсін бе?")) db.collection("products").doc(p.id).delete().catch(e => alert(e.message)); };
+      card.append(ed, del);
+    }
+    return card;
+  }));
+  if (!shown.length) $("list").textContent = "Тауар табылмады.";
+}
+$("q").oninput = render;
+
+const inCart = () => products.filter(p => cart[p.id] > 0);
+const total = () => inCart().reduce((s, p) => s + p.price * cart[p.id], 0);
+function updateBar() {
+  $("bar").hidden = true;
+  $("bar").textContent = "Себет: " + money(total());
+  $("items").replaceChildren(...inCart().map(p => {
+    const row = el("div", "", "row"), minus = el("button", "−", "alt"), plus = el("button", "+", "alt");
+    minus.onclick = () => { cart[p.id]--; updateBar(); };
+    plus.onclick = () => { cart[p.id]++; updateBar(); };
+    row.append(el("span", `${p.name} × ${cart[p.id]}`), minus, plus);
+    return row;
+  }), el("p", "Жиыны: " + money(total())));
+}
+$("bar").onclick = () => $("cart").showModal();
+$("close").onclick = () => $("cart").close();
+$("send").onclick = () => {
+  if (!inCart().length || !$("cn").value.trim() || !$("ca").value.trim()) return $("msg").textContent = "Атыңыз бен мекенжайыңызды жазыңыз.";
+  const lines = inCart().map(p => `• ${p.name} × ${cart[p.id]} = ${money(p.price * cart[p.id])}`);
+  const text = `Сәлеметсіз бе! Тапсырыс бергім келеді:\n${lines.join("\n")}\nЖиыны: ${money(total())}\nАты: ${$("cn").value}\nМекенжай: ${$("ca").value}`;
+  if (DEMO) { $("demoText").textContent = text; return $("demo").showModal(); }
+  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+};
+
+// Иесінің панелі: сайт мекенжайының соңына #admin қосыңыз
+function view() {
+  $("admin").hidden = location.hash !== "#admin";
+  $("login").hidden = !!auth.currentUser;
+  $("editor").hidden = !auth.currentUser;
+  render();
+}
+addEventListener("hashchange", view);
+auth.onAuthStateChanged(view);
+$("in").onclick = () => auth.signInWithEmailAndPassword($("em").value, $("pw").value).catch(() => alert("Email немесе құпиясөз қате."));
+$("out").onclick = () => auth.signOut();
+
+function clearForm() {
+  editId = null;
+  ["name", "price", "cat", "desc", "photo"].forEach(k => $(k).value = "");
+  $("formTitle").textContent = "Жаңа тауар";
+}
+$("cancel").onclick = clearForm;
+
+// Фотоны кішірейтіп, тауармен бірге сақтайды
+async function shrink(file) {
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 700 / Math.max(bmp.width, bmp.height));
+  const c = el("canvas"); c.width = bmp.width * k; c.height = bmp.height * k;
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.7);
+}
+$("save").onclick = async () => {
+  const data = { name: $("name").value.trim(), price: Number($("price").value), cat: $("cat").value.trim(), desc: $("desc").value.trim() };
+  if (!data.name || !(data.price > 0)) return alert("Атауы мен бағасын жазыңыз.");
+  $("save").disabled = true;
+  try {
+    if ($("photo").files[0]) data.img = await shrink($("photo").files[0]);
+    const col = db.collection("products");
+    if (editId) await col.doc(editId).update(data);
+    else await col.add({ ...data, created: Date.now() });
+    clearForm();
+  } catch (e) { alert("Сақталмады: " + e.message); }
+  $("save").disabled = false;
+};
+
+if (DEMO) {
+  products = [["🧱","Кірпіч (1 дана)",90,CATS[0]],["🪣","Цемент 50 кг",2500,CATS[0]],["🛠️","Перфоратор",4000,RENT],["⚙️","Бетон араластырғыш",6000,RENT]]
+    .map(([icon, name, price, cat], i) => ({ id: "d" + i, icon, name, price, cat, desc: "Үлгі тауар" }));
+  render(); updateBar();
+}
+</script>
+</body>
+</html>
